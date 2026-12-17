@@ -41,10 +41,8 @@ export default function App() {
         const text = await res.text();
         throw new Error(text || `Server returned ${res.status}`);
       }
-      debugger
 
       const json = await res.json();
-      console.log(json);
       setResults(json.analysis ?? json);
       setPdfFilename(json.generatedFileName);
     } catch (err) {
@@ -57,7 +55,6 @@ export default function App() {
 
   function downloadPDF() {
     if (!pdfFilename) return;
-    debugger
     const basename = pdfFilename.split("/").pop();
     const url = `http://localhost:3000/api/download/${encodeURIComponent(basename)}`;
     window.open(url, "_blank");

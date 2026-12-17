@@ -27,7 +27,7 @@ function filterWinAnsi(text) {
 // יצירת PDF חדש מהטקסט המשופר
 async function createImprovedCvPdf(improvedText) {
   const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage();
+  let page = pdfDoc.addPage();
   const { width, height } = page.getSize();
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const fontSize = 12;
@@ -41,7 +41,7 @@ async function createImprovedCvPdf(improvedText) {
 
   for (const line of wrappedLines) {
     if (y < 50) {
-      page.addPage();
+      page = pdfDoc.addPage();
       y = height - 50;
     }
     page.drawText(line, {

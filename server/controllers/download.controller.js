@@ -14,7 +14,8 @@ const GENERATED_DIR = path.join(__dirname, "..", "generated");
 
 export function downloadFile(req, res) {
   try {
-    const filename = req.params.filename;
+    // basename() blocks path traversal such as "../../.env"
+    const filename = path.basename(req.params.filename ?? "");
 
     if (!filename) {
       return res.status(400).json({ error: "Filename is required" });
